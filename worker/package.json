@@ -1,0 +1,18 @@
+{
+  "name": "@chronoq/worker",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@chronoq/shared": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "knex": "^3.1.0",
+    "pg": "^8.13.1",
+    "uuid": "^11.1.0",
+    "winston": "^3.17.0"
+  }
+}

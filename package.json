@@ -1,0 +1,28 @@
+{
+  "name": "chronoq",
+  "version": "1.0.0",
+  "description": "Distributed job scheduling platform with PostgreSQL-backed queues, atomic job claiming, and real-time monitoring",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "server",
+    "worker",
+    "dashboard"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev --workspace=server",
+    "dev:worker": "npm run dev --workspace=worker",
+    "dev:dashboard": "npm run dev --workspace=dashboard",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:dashboard\"",
+    "migrate": "npm run migrate --workspace=server",
+    "migrate:rollback": "npm run migrate:rollback --workspace=server",
+    "seed": "npm run seed --workspace=server",
+    "test": "npm run test --workspaces --if-present",
+    "test:server": "npm run test --workspace=server",
+    "test:worker": "npm run test --workspace=worker"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
